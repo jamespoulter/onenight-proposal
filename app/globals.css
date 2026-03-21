@@ -127,5 +127,63 @@ body::before {
 }
 
 .logo-item:hover {
-  opacity: 0.7 !important;
+  opacity: 0.65 !important;
+}
+
+/* ── Logo strip — desktop wrap / mobile marquee ──────────────────────────── */
+@keyframes logoMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logo-strip-desktop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 52px;
+}
+
+.logo-strip-mobile-wrapper {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .logo-strip-desktop {
+    display: none;
+  }
+
+  .logo-strip-mobile-wrapper {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+
+  .logo-strip-mobile-track {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    width: max-content;
+    animation: logoMarquee 48s linear infinite;
+  }
+}
+
+/* ── Service image cards ─────────────────────────────────────────────────── */
+.service-card-border {
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: border-color 0.4s ease;
+}
+.service-card-border:hover {
+  border-color: rgba(255,255,255,0.10);
+}
+
+/* Mobile: single column services grid */
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .services-grid > *:last-child {
+    grid-column: 1 !important;
+  }
 }

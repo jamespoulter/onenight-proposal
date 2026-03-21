@@ -56,17 +56,25 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const logos = [
-    { name: "apple", slug: "apple" },
-    { name: "nike", slug: "nike" },
-    { name: "meta", slug: "meta" },
-    { name: "google", slug: "google" },
-    { name: "amazon", slug: "amazon" },
-    { name: "salesforce", slug: "salesforce" },
-    { name: "deepmind", slug: "googledeepmind" },
+  // Logos available from SimpleIcons CDN (verified 200 status)
+  // openai: use without color suffix; accenture: use with /ffffff
+  // microsoft, ibm, mckinsey, blackrock: text-only (404 on CDN)
+  const svgLogos = [
+    { name: "Apple",      src: "https://cdn.simpleicons.org/apple/ffffff" },
+    { name: "Nike",       src: "https://cdn.simpleicons.org/nike/ffffff" },
+    { name: "Meta",       src: "https://cdn.simpleicons.org/meta/ffffff" },
+    { name: "Google",     src: "https://cdn.simpleicons.org/google/ffffff" },
+    { name: "Amazon",     src: "https://cdn.simpleicons.org/amazon/ffffff" },
+    { name: "Salesforce", src: "https://cdn.simpleicons.org/salesforce/ffffff" },
+    { name: "DeepMind",   src: "https://cdn.simpleicons.org/googledeepmind/ffffff" },
+    { name: "OpenAI",     src: "https://cdn.simpleicons.org/openai" },
+    { name: "Accenture",  src: "https://cdn.simpleicons.org/accenture/ffffff" },
   ];
 
-  const textCompanies = "BCG · Bain · AT&T · LEGO";
+  const textCompanies = ["BCG", "Bain", "AT&T", "LEGO", "Microsoft", "IBM", "McKinsey", "BlackRock", "WPP"];
+
+  // Opacity cycle for logos — memory feel, not a brag wall
+  const LOGO_OPACITIES_EXT = [0.22, 0.35, 0.28, 0.40, 0.25, 0.32, 0.20, 0.30, 0.27];
 
   const engageItems = [
     "Entering a new market with geopolitical complexity",
@@ -426,62 +434,136 @@ export default function Home() {
           </p>
 
           <div
+            className="services-grid"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))",
-              gap: "40px 64px",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: "2px",
             }}
           >
             {[
               {
                 label: "Positioning",
                 desc: "Define what you stand for and how you are understood.",
+                img: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80",
               },
               {
                 label: "Brand",
                 desc: "Build clarity across products, audiences, and markets.",
+                img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
               },
               {
                 label: "Go-to-market",
                 desc: "Enter and expand with traction and credibility.",
+                img: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80",
               },
               {
                 label: "AI and systems",
                 desc: "Make the right calls on AI, technology, and long-term infrastructure.",
+                img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
               },
               {
                 label: "Culture and next generation",
                 desc: "Stay relevant to the people shaping what comes next.",
+                img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
               },
             ].map((item, i) => (
               <div
                 key={item.label}
-                className={`animate-fade-up animate-fade-up-${i + 2}`}
+                className={`animate-fade-up animate-fade-up-${i + 2} service-card-border group`}
+                style={{
+                  position: "relative",
+                  overflow: "hidden",
+                  aspectRatio: "4/3",
+                  /* 5th card spans full width */
+                  gridColumn: i === 4 ? "1 / -1" : undefined,
+                  cursor: "default",
+                }}
               >
-                <p
+                {/* Background image */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.img}
+                  alt=""
+                  aria-hidden="true"
                   style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "16px",
-                    fontWeight: 600,
-                    color: "#FAFAFA",
-                    marginBottom: "8px",
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    filter: "grayscale(100%)",
+                    opacity: 0.30,
+                    transition: "opacity 0.7s ease, transform 0.7s ease",
+                  }}
+                  className="service-card-bg"
+                />
+
+                {/* Dark gradient overlay */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "linear-gradient(to top, #000000 0%, rgba(0,0,0,0.80) 50%, rgba(0,0,0,0.40) 100%)",
+                  }}
+                />
+
+                {/* Content */}
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    padding: "clamp(24px, 4vw, 40px)",
                   }}
                 >
-                  {item.label}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "16px",
-                    color: "rgba(250,250,250,0.45)",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {item.desc}
-                </p>
+                  <p
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: "11px",
+                      letterSpacing: "0.2em",
+                      textTransform: "uppercase",
+                      color: ACCENT,
+                      opacity: 0.85,
+                      marginBottom: "8px",
+                    }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontWeight: 700,
+                      fontSize: "clamp(18px, 2.2vw, 24px)",
+                      color: "#FAFAFA",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    {item.label}
+                  </h3>
+                  <p
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: "14px",
+                      color: "rgba(250,250,250,0.60)",
+                      lineHeight: 1.65,
+                      maxWidth: "420px",
+                    }}
+                  >
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
+
+          <style>{`
+            .service-card-border:hover .service-card-bg {
+              opacity: 0.40 !important;
+              transform: scale(1.05);
+            }
+          `}</style>
         </div>
       </section>
 
@@ -670,43 +752,78 @@ export default function Home() {
           </p>
 
           {/* Logo strip — memory, not a brag wall */}
-          <div
-            className="animate-fade-up animate-fade-up-3"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "52px",
-            }}
-          >
-            {logos.map((logo, i) => (
+          {/* Desktop: wrap layout */}
+          <div className="animate-fade-up animate-fade-up-3 logo-strip-desktop">
+            {svgLogos.map((logo, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                key={logo.slug}
-                src={`https://cdn.simpleicons.org/${logo.slug}/ffffff`}
+                key={logo.name}
+                src={logo.src}
                 alt={logo.name}
                 height={22}
                 className="logo-item"
                 style={{
                   height: "22px",
                   width: "auto",
-                  opacity: LOGO_OPACITIES[i % LOGO_OPACITIES.length],
+                  opacity: LOGO_OPACITIES_EXT[i % LOGO_OPACITIES_EXT.length],
                   filter: "grayscale(100%)",
                 }}
               />
             ))}
+            {textCompanies.map((name) => (
+              <span
+                key={name}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "12px",
+                  letterSpacing: "0.15em",
+                  color: `rgba(250,250,250,${[0.20, 0.28, 0.22, 0.18, 0.25, 0.22, 0.20, 0.18, 0.23][textCompanies.indexOf(name)] ?? 0.20})`,
+                  textTransform: "uppercase",
+                }}
+              >
+                {name}
+              </span>
+            ))}
+          </div>
 
-            <span
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: "12px",
-                letterSpacing: "0.15em",
-                color: "rgba(250,250,250,0.20)",
-                textTransform: "uppercase",
-              }}
-            >
-              {textCompanies}
-            </span>
+          {/* Mobile: marquee/ticker */}
+          <div className="animate-fade-up animate-fade-up-3 logo-strip-mobile-wrapper">
+            <div className="logo-strip-mobile-track">
+              {/* Doubled for seamless loop */}
+              {[...svgLogos, ...svgLogos].map((logo, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={`${logo.name}-${i}`}
+                  src={logo.src}
+                  alt={logo.name}
+                  height={20}
+                  className="logo-item"
+                  style={{
+                    height: "20px",
+                    width: "auto",
+                    opacity: LOGO_OPACITIES_EXT[i % LOGO_OPACITIES_EXT.length],
+                    filter: "grayscale(100%)",
+                    flexShrink: 0,
+                  }}
+                />
+              ))}
+              {[...textCompanies, ...textCompanies].map((name, i) => (
+                <span
+                  key={`${name}-${i}`}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "11px",
+                    letterSpacing: "0.15em",
+                    color: "rgba(250,250,250,0.20)",
+                    textTransform: "uppercase",
+                    flexShrink: 0,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
