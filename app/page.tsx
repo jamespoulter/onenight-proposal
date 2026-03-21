@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function useInViewAnimation(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,6 +28,9 @@ function useInViewAnimation(threshold = 0.15) {
 
 const ACCENT = "#B8960C";
 
+// Logo opacity cycle — feels like memory, not a brag wall
+const LOGO_OPACITIES = [0.22, 0.35, 0.28, 0.40, 0.25, 0.32, 0.20];
+
 export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
   const problemRef = useInViewAnimation();
@@ -39,10 +42,18 @@ export default function Home() {
   const selectivityRef = useInViewAnimation();
   const ctaRef = useInViewAnimation();
 
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     if (heroRef.current) {
       heroRef.current.classList.add("in-view");
     }
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > window.innerHeight * 0.7);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const logos = [
@@ -57,18 +68,47 @@ export default function Home() {
 
   const textCompanies = "BCG · Bain · AT&T · LEGO";
 
+  const engageItems = [
+    "Entering a new market with geopolitical complexity",
+    "Navigating AI, platform, or regulatory shifts",
+    "Repositioning a brand during cultural transition",
+    "Structuring capital across regions or belief systems",
+    "High-stakes partnerships or acquisitions",
+  ];
+
+  const howItems = [
+    {
+      label: "Situation framing",
+      desc: "We map the real problem, not just the visible one.",
+    },
+    {
+      label: "System mapping",
+      desc: "We identify the forces across markets, culture, and power.",
+    },
+    {
+      label: "Decision design",
+      desc: "We clarify options, tradeoffs, and second-order effects.",
+    },
+    {
+      label: "Trusted activation",
+      desc: "We bring in the right operators — powered with AI, not generic advisors.",
+    },
+  ];
+
   return (
     <div style={{ background: "#000000", minHeight: "100vh" }}>
-      {/* NAV */}
+      {/* ── NAV ───────────────────────────────────────────────────────────── */}
       <nav
         style={{
           borderBottom: "1px solid rgba(255,255,255,0.05)",
-          background: "rgba(0,0,0,0.8)",
-          backdropFilter: "blur(8px)",
-          WebkitBackdropFilter: "blur(8px)",
+          background: "rgba(0,0,0,0.85)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
           position: "sticky",
           top: 0,
           zIndex: 50,
+          transition: "box-shadow 0.4s ease",
+          boxShadow: scrolled ? "0 1px 0 rgba(255,255,255,0.05)" : "none",
         }}
       >
         <div
@@ -87,16 +127,16 @@ export default function Home() {
               fontFamily: "var(--font-sans)",
               fontWeight: 700,
               fontSize: "13px",
-              letterSpacing: "0.25em",
+              letterSpacing: "0.3em",
               textTransform: "uppercase",
               color: "#FAFAFA",
-              fontVariant: "small-caps",
             }}
           >
             CRUX
           </span>
           <a
             href="mailto:contact@cruxadvisory.com"
+            className="cta-link"
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: "12px",
@@ -111,12 +151,12 @@ export default function Home() {
               (e.currentTarget.style.color = "rgba(250,250,250,0.6)")
             }
           >
-            Request conversation →
+            Request conversation <span className="cta-arrow">→</span>
           </a>
         </div>
       </nav>
 
-      {/* HERO */}
+      {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <section
         style={{
           minHeight: "100vh",
@@ -127,6 +167,9 @@ export default function Home() {
           textAlign: "center",
           padding: "0 24px",
           position: "relative",
+          /* faint radial depth — not a glow, just presence */
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(30,30,30,0.8) 0%, #000 70%)",
         }}
       >
         <div ref={heroRef} className="in-view">
@@ -138,25 +181,31 @@ export default function Home() {
               letterSpacing: "0.3em",
               textTransform: "uppercase",
               color: "rgba(250,250,250,0.35)",
-              marginBottom: "32px",
+              marginBottom: "40px",
             }}
           >
             Strategic Advisory
           </p>
 
+          {/* CRUX wordmark — per-letter stagger, near-viewport width */}
           <h1
-            className="animate-fade-up animate-fade-up-2"
             style={{
               fontFamily: "var(--font-sans)",
               fontWeight: 800,
-              fontSize: "clamp(72px, 15vw, 160px)",
-              letterSpacing: "-0.03em",
+              /* clamp from ~72px up to full-bleed on wide screens */
+              fontSize: "clamp(80px, 20vw, 22rem)",
+              letterSpacing: "0.05em",
               color: "#FAFAFA",
-              marginBottom: "8px",
-              lineHeight: 1,
+              marginBottom: "0px",
+              lineHeight: 0.92,
+              userSelect: "none",
             }}
+            aria-label="CRUX"
           >
-            CRUX
+            <span className="crux-letter crux-letter-1">C</span>
+            <span className="crux-letter crux-letter-2">R</span>
+            <span className="crux-letter crux-letter-3">U</span>
+            <span className="crux-letter crux-letter-4">X</span>
           </h1>
 
           <p
@@ -164,10 +213,12 @@ export default function Home() {
             style={{
               fontFamily: "var(--font-serif)",
               fontStyle: "italic",
-              fontSize: "clamp(18px, 2.5vw, 24px)",
+              fontSize: "clamp(20px, 2.8vw, 28px)",
               color: "rgba(250,250,250,0.55)",
-              maxWidth: "600px",
+              maxWidth: "640px",
+              marginTop: "32px",
               marginBottom: "32px",
+              lineHeight: 1.35,
             }}
           >
             Strategic advisory for brands and institutions shaping what&apos;s next.
@@ -200,7 +251,7 @@ export default function Home() {
 
           <a
             href="mailto:contact@cruxadvisory.com"
-            className="animate-fade-up animate-fade-up-6"
+            className="animate-fade-up animate-fade-up-6 cta-link"
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: "12px",
@@ -216,7 +267,7 @@ export default function Home() {
               (e.currentTarget.style.color = "rgba(250,250,250,0.6)")
             }
           >
-            Request conversation →
+            Request conversation <span className="cta-arrow">→</span>
           </a>
         </div>
 
@@ -234,7 +285,10 @@ export default function Home() {
         </p>
       </section>
 
-      {/* THE PROBLEM */}
+      {/* ── SECTION RULE ────────────────────────────────────────────────── */}
+      <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: 0 }} />
+
+      {/* ── THE PROBLEM ────────────────────────────────────────────────── */}
       <section style={{ padding: "128px 24px" }}>
         <div
           ref={problemRef}
@@ -269,21 +323,45 @@ export default function Home() {
             But today&apos;s decisions don&apos;t sit in one layer.
           </p>
 
-          <p
+          {/* Monospace staccato lines — typed feeling */}
+          <div
             className="animate-fade-up animate-fade-up-3"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: "20px",
-              color: "rgba(250,250,250,0.55)",
-              lineHeight: 1.8,
-              marginBottom: "40px",
-            }}
+            style={{ marginBottom: "40px" }}
           >
-            A product decision becomes geopolitical.
-            <br />
-            A capital decision becomes cultural.
-            <br />A brand decision becomes existential.
-          </p>
+            <p
+              style={{
+                fontFamily: "'Courier New', Courier, monospace",
+                fontSize: "17px",
+                color: "rgba(250,250,250,0.6)",
+                lineHeight: 2,
+                letterSpacing: "0.01em",
+              }}
+            >
+              A product decision becomes geopolitical.
+            </p>
+            <p
+              style={{
+                fontFamily: "'Courier New', Courier, monospace",
+                fontSize: "17px",
+                color: "rgba(250,250,250,0.6)",
+                lineHeight: 2,
+                letterSpacing: "0.01em",
+              }}
+            >
+              A capital decision becomes cultural.
+            </p>
+            <p
+              style={{
+                fontFamily: "'Courier New', Courier, monospace",
+                fontSize: "17px",
+                color: "rgba(250,250,250,0.6)",
+                lineHeight: 2,
+                letterSpacing: "0.01em",
+              }}
+            >
+              A brand decision becomes existential.
+            </p>
+          </div>
 
           <div
             className="animate-fade-up animate-fade-up-4"
@@ -323,17 +401,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIVIDER */}
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "0 24px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-        }}
-      />
+      <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: 0 }} />
 
-      {/* WHAT WE DO */}
+      {/* ── WHAT WE DO ─────────────────────────────────────────────────── */}
       <section style={{ padding: "128px 24px" }}>
         <div
           ref={whatWeDoRef}
@@ -415,22 +485,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIVIDER */}
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "0 24px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-        }}
-      />
+      <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: 0 }} />
 
-      {/* WHERE WE ENGAGE */}
+      {/* ── WHERE WE ENGAGE ────────────────────────────────────────────── */}
       <section style={{ padding: "128px 24px" }}>
         <div
           ref={engageRef}
           className="in-view"
-          style={{ maxWidth: "680px", margin: "0 auto" }}
+          style={{ maxWidth: "760px", margin: "0 auto" }}
         >
           <p
             className="animate-fade-up animate-fade-up-1"
@@ -447,18 +509,18 @@ export default function Home() {
             Where we engage
           </p>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-            {[
-              "Entering a new market with geopolitical complexity",
-              "Navigating AI, platform, or regulatory shifts",
-              "Repositioning a brand during cultural transition",
-              "Structuring capital across regions or belief systems",
-              "High-stakes partnerships or acquisitions",
-            ].map((item, i) => (
+          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+            {engageItems.map((item, i) => (
               <div
                 key={i}
                 className={`animate-fade-up animate-fade-up-${i + 2}`}
-                style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "20px",
+                  /* alternating stagger: odd → 2rem, even → 5rem */
+                  paddingLeft: i % 2 === 0 ? "2rem" : "5rem",
+                }}
               >
                 <span
                   style={{
@@ -467,7 +529,6 @@ export default function Home() {
                     fontSize: "18px",
                     lineHeight: 1.6,
                     flexShrink: 0,
-                    marginTop: "1px",
                   }}
                 >
                   →
@@ -488,17 +549,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIVIDER */}
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "0 24px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-        }}
-      />
+      <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: 0 }} />
 
-      {/* HOW WE WORK */}
+      {/* ── HOW WE WORK ────────────────────────────────────────────────── */}
       <section style={{ padding: "128px 24px" }}>
         <div
           ref={howRef}
@@ -520,29 +573,33 @@ export default function Home() {
             How we work
           </p>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
-            {[
-              {
-                label: "Situation framing",
-                desc: "We map the real problem, not just the visible one.",
-              },
-              {
-                label: "System mapping",
-                desc: "We identify the forces across markets, culture, and power.",
-              },
-              {
-                label: "Decision design",
-                desc: "We clarify options, tradeoffs, and second-order effects.",
-              },
-              {
-                label: "Trusted activation",
-                desc: "We bring in the right operators — powered with AI, not generic advisors.",
-              },
-            ].map((item, i) => (
+          <div style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
+            {howItems.map((item, i) => (
               <div
                 key={item.label}
                 className={`animate-fade-up animate-fade-up-${i + 2}`}
+                style={{ position: "relative", paddingLeft: "0" }}
               >
+                {/* Ghost step number — barely visible, behind */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: "-0.25em",
+                    right: "0",
+                    fontFamily: "var(--font-sans)",
+                    fontWeight: 800,
+                    fontSize: "clamp(80px, 12vw, 140px)",
+                    lineHeight: 1,
+                    color: "#FAFAFA",
+                    opacity: 0.04,
+                    userSelect: "none",
+                    letterSpacing: "-0.04em",
+                    pointerEvents: "none",
+                  }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <p
                   style={{
                     fontFamily: "var(--font-sans)",
@@ -551,7 +608,7 @@ export default function Home() {
                     color: "#FAFAFA",
                     letterSpacing: "0.05em",
                     textTransform: "uppercase",
-                    marginBottom: "8px",
+                    marginBottom: "10px",
                   }}
                 >
                   {item.label}
@@ -562,6 +619,7 @@ export default function Home() {
                     fontSize: "18px",
                     color: "rgba(250,250,250,0.55)",
                     lineHeight: 1.7,
+                    maxWidth: "540px",
                   }}
                 >
                   {item.desc}
@@ -572,17 +630,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIVIDER */}
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "0 24px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-        }}
-      />
+      <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: 0 }} />
 
-      {/* WHO WE ARE */}
+      {/* ── WHO WE ARE ─────────────────────────────────────────────────── */}
       <section style={{ padding: "128px 24px" }}>
         <div
           ref={whoRef}
@@ -612,34 +662,35 @@ export default function Home() {
               color: "rgba(250,250,250,0.75)",
               lineHeight: 1.7,
               maxWidth: "560px",
-              marginBottom: "56px",
+              marginBottom: "64px",
             }}
           >
             A small group of operators who have built at scale across technology,
             culture, and capital.
           </p>
 
-          {/* Logo strip */}
+          {/* Logo strip — memory, not a brag wall */}
           <div
             className="animate-fade-up animate-fade-up-3"
             style={{
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "36px",
+              gap: "52px",
             }}
           >
-            {logos.map((logo) => (
+            {logos.map((logo, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={logo.slug}
                 src={`https://cdn.simpleicons.org/${logo.slug}/ffffff`}
                 alt={logo.name}
-                height={20}
+                height={22}
+                className="logo-item"
                 style={{
-                  height: "20px",
+                  height: "22px",
                   width: "auto",
-                  opacity: 0.4,
+                  opacity: LOGO_OPACITIES[i % LOGO_OPACITIES.length],
                   filter: "grayscale(100%)",
                 }}
               />
@@ -650,7 +701,7 @@ export default function Home() {
                 fontFamily: "var(--font-sans)",
                 fontSize: "12px",
                 letterSpacing: "0.15em",
-                color: "rgba(250,250,250,0.25)",
+                color: "rgba(250,250,250,0.20)",
                 textTransform: "uppercase",
               }}
             >
@@ -660,7 +711,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHERE WE'VE BEEN */}
+      {/* ── WHERE WE'VE BEEN ───────────────────────────────────────────── */}
       <section style={{ padding: "96px 24px" }}>
         <div
           ref={beenRef}
@@ -718,55 +769,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIVIDER */}
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "0 24px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-        }}
-      />
+      {/* ── SELECTIVITY — emotional peak ───────────────────────────────── */}
+      {/* Thin rule above */}
+      <div style={{ padding: "0 0", borderTop: "1px solid rgba(255,255,255,0.05)" }} />
 
-      {/* SELECTIVITY */}
-      <section style={{ padding: "160px 24px" }}>
+      <section style={{ padding: "208px 24px" }}>
         <div
           ref={selectivityRef}
           className="in-view"
           style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}
         >
-          <div
-            className="animate-fade-up animate-fade-up-1"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-            }}
-          >
-            {[
-              "We take on a limited number of situations each year.",
-              "We do not run open cohorts.",
-              "Engagement is by referral or direct invitation.",
-            ].map((line, i) => (
-              <p
-                key={i}
-                className={`animate-fade-up animate-fade-up-${i + 1}`}
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontStyle: "italic",
-                  fontSize: "clamp(20px, 2.5vw, 26px)",
-                  color: "rgba(250,250,250,0.65)",
-                  lineHeight: 1.7,
-                }}
-              >
-                {line}
-              </p>
-            ))}
-          </div>
+          {[
+            "We take on a limited number of situations each year.",
+            "We do not run open cohorts.",
+            "Engagement is by referral or direct invitation.",
+          ].map((line, i) => (
+            <p
+              key={i}
+              className={`animate-fade-up animate-fade-up-s${i + 1}`}
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontStyle: "italic",
+                fontSize: "clamp(22px, 2.8vw, 29px)",
+                color: "rgba(250,250,250,0.65)",
+                lineHeight: 1.65,
+                marginBottom: i < 2 ? "20px" : "0",
+              }}
+            >
+              {line}
+            </p>
+          ))}
         </div>
       </section>
 
-      {/* CONTACT / CTA */}
+      {/* ── CONTACT / CTA ──────────────────────────────────────────────── */}
       <section style={{ background: "#0A0A0A", padding: "160px 24px" }}>
         <div
           ref={ctaRef}
@@ -783,7 +819,6 @@ export default function Home() {
               textTransform: "uppercase",
               color: "#FAFAFA",
               marginBottom: "16px",
-              fontVariant: "small-caps",
             }}
           >
             CRUX
@@ -845,7 +880,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
+      {/* ── FOOTER ─────────────────────────────────────────────────────── */}
       <footer
         style={{
           borderTop: "1px solid rgba(255,255,255,0.05)",
