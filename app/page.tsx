@@ -11,7 +11,6 @@ import { Separator } from "@/components/ui/separator";
 const ACCENT = "#B8960C";
 
 const svgLogos = [
-  { name: "LEGO",       src: "/logos/lego.svg" },
   { name: "Apple",      src: "/logos/apple.svg" },
   { name: "Nike",       src: "/logos/nike.svg" },
   { name: "WhatsApp",   src: "/logos/whatsapp.svg" },
@@ -22,7 +21,7 @@ const svgLogos = [
   { name: "DeepMind",   src: "/logos/deepmind.svg" },
 ];
 
-const textCompanies = ["BCG", "Bain", "AT&T"];
+const textCompanies = ["LEGO", "BCG", "Bain", "AT&T"];
 
 const services = [
   {
