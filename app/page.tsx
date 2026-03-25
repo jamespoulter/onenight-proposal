@@ -11,18 +11,17 @@ import { Separator } from "@/components/ui/separator";
 const ACCENT = "#B8960C";
 
 const svgLogos = [
-  { name: "LEGO",       src: "https://cdn.simpleicons.org/lego/ffffff" },
-  { name: "Apple",      src: "https://cdn.simpleicons.org/apple/ffffff" },
-  { name: "Nike",       src: "https://cdn.simpleicons.org/nike/ffffff" },
-  { name: "WhatsApp",   src: "https://cdn.simpleicons.org/whatsapp/ffffff" },
-  { name: "Google",     src: "https://cdn.simpleicons.org/google/ffffff" },
-  { name: "Meta",       src: "https://cdn.simpleicons.org/meta/ffffff" },
-  { name: "Amazon",     src: "https://cdn.simpleicons.org/amazon/ffffff" },
-  { name: "Salesforce", src: "https://cdn.simpleicons.org/salesforce/ffffff" },
-  { name: "DeepMind",   src: "https://cdn.simpleicons.org/googledeepmind/ffffff" },
+  { name: "Apple",      src: "/logos/apple.svg" },
+  { name: "Nike",       src: "/logos/nike.svg" },
+  { name: "WhatsApp",   src: "/logos/whatsapp.svg" },
+  { name: "Google",     src: "/logos/google.svg" },
+  { name: "Meta",       src: "/logos/meta.svg" },
+  { name: "Amazon",     src: "/logos/amazon.svg" },
+  { name: "Salesforce", src: "/logos/salesforce.svg" },
+  { name: "DeepMind",   src: "/logos/deepmind.svg" },
 ];
 
-const textCompanies = ["BCG", "Bain", "AT&T"];
+const textCompanies = ["LEGO", "BCG", "Bain", "AT&T"];
 
 const services = [
   {
@@ -440,7 +439,7 @@ export default function Home() {
                       height: "22px",
                       width: "auto",
                       opacity: 0.3,
-                      filter: "grayscale(100%)",
+                      filter: "brightness(0) invert(1)",
                       flexShrink: 0,
                     }}
                   />
