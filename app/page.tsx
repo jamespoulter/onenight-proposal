@@ -7,6 +7,7 @@ import { BorderBeam } from "@/components/magicui/border-beam";
 import ShimmerButton from "@/components/magicui/shimmer-button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { CruxLogo } from "@/components/crux-logo";
 
 const ACCENT = "#B8960C";
 
@@ -128,18 +129,7 @@ export default function Home() {
             justifyContent: "space-between",
           }}
         >
-          <span
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontWeight: 700,
-              fontSize: "13px",
-              letterSpacing: "0.3em",
-              textTransform: "uppercase",
-              color: "#FAFAFA",
-            }}
-          >
-            CRUX
-          </span>
+          <CruxLogo size={36} strokeWidth={1.5} />
           <a
             href="mailto:contact@cruxadvisory.com"
             className="cta-link"
@@ -193,20 +183,9 @@ export default function Home() {
           </BlurFade>
 
           <BlurFade delay={0.2} inView>
-            <h1
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontWeight: 800,
-                fontSize: "clamp(80px, 20vw, 22rem)",
-                letterSpacing: "0.05em",
-                color: "#FAFAFA",
-                marginBottom: "0px",
-                lineHeight: 0.92,
-                userSelect: "none",
-              }}
-            >
-              CRUX
-            </h1>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: "8px" }}>
+              <CruxLogo size={220} strokeWidth={1.5} className="hero-logo" />
+            </div>
           </BlurFade>
 
           <BlurFade delay={0.4} inView>
@@ -685,19 +664,9 @@ export default function Home() {
           style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}
         >
           <BlurFade delay={0.1} inView>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontWeight: 700,
-                fontSize: "13px",
-                letterSpacing: "0.3em",
-                textTransform: "uppercase",
-                color: "#FAFAFA",
-                marginBottom: "16px",
-              }}
-            >
-              CRUX
-            </p>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: "24px" }}>
+              <CruxLogo size={64} strokeWidth={1.5} />
+            </div>
           </BlurFade>
 
           <BlurFade delay={0.2} inView>
