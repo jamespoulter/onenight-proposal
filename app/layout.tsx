@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CRUX — Strategic Advisory",
-  description: "A strategic advisory for consequential decisions. We work with leaders navigating moments where capital, technology, and culture collide.",
+  description: "Strategic advisory for brands and institutions shaping what's next. Private, invite-only advisory for high-stakes decisions across positioning, markets, and AI.",
   openGraph: {
     title: "CRUX — Strategic Advisory",
     description: "High-trust advisory for leaders facing consequential decisions.",

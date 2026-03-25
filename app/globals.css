@@ -11,6 +11,8 @@
   --color-muted: #666666;
   --color-accent: #B8960C;
   --color-border: rgba(255, 255, 255, 0.06);
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-border-beam: border-beam calc(var(--duration)*1) infinite linear;
 }
 
 * {
@@ -45,72 +47,6 @@ body::before {
   opacity: 0.028;
 }
 
-/* ── Section fade-up animations ─────────────────────────────────────────── */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.6s ease forwards;
-}
-
-.animate-fade-up-1 { animation-delay: 0.1s; opacity: 0; }
-.animate-fade-up-2 { animation-delay: 0.2s; opacity: 0; }
-.animate-fade-up-3 { animation-delay: 0.3s; opacity: 0; }
-.animate-fade-up-4 { animation-delay: 0.4s; opacity: 0; }
-.animate-fade-up-5 { animation-delay: 0.5s; opacity: 0; }
-.animate-fade-up-6 { animation-delay: 0.6s; opacity: 0; }
-
-.in-view .animate-fade-up-1,
-.in-view .animate-fade-up-2,
-.in-view .animate-fade-up-3,
-.in-view .animate-fade-up-4,
-.in-view .animate-fade-up-5,
-.in-view .animate-fade-up-6 {
-  animation-play-state: running;
-}
-
-/* ── Selectivity slow-stagger (300ms between lines) ─────────────────────── */
-.animate-fade-up-s1 { animation-delay: 0.1s;  opacity: 0; }
-.animate-fade-up-s2 { animation-delay: 0.4s;  opacity: 0; }
-.animate-fade-up-s3 { animation-delay: 0.7s;  opacity: 0; }
-
-.in-view .animate-fade-up-s1,
-.in-view .animate-fade-up-s2,
-.in-view .animate-fade-up-s3 {
-  animation-play-state: running;
-}
-
-/* ── CRUX hero wordmark — per-letter stagger rise ───────────────────────── */
-@keyframes letterRise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.crux-letter {
-  display: inline-block;
-  opacity: 0;
-  animation: letterRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.crux-letter-1 { animation-delay: 0.05s; }
-.crux-letter-2 { animation-delay: 0.10s; }
-.crux-letter-3 { animation-delay: 0.15s; }
-.crux-letter-4 { animation-delay: 0.20s; }
-
 /* ── CTA arrow drift ─────────────────────────────────────────────────────── */
 .cta-arrow {
   display: inline-block;
@@ -130,55 +66,30 @@ body::before {
   opacity: 0.65 !important;
 }
 
-/* ── Logo strip — desktop wrap / mobile marquee ──────────────────────────── */
-@keyframes logoMarquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* ── Marquee animation ───────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
 }
 
-.logo-strip-desktop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 52px;
-}
-
-.logo-strip-mobile-wrapper {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .logo-strip-desktop {
-    display: none;
-  }
-
-  .logo-strip-mobile-wrapper {
-    display: block;
-    overflow: hidden;
-    width: 100%;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-  }
-
-  .logo-strip-mobile-track {
-    display: flex;
-    align-items: center;
-    gap: 36px;
-    width: max-content;
-    animation: logoMarquee 48s linear infinite;
+/* ── Border beam animation ───────────────────────────────────────────────── */
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
   }
 }
 
-/* ── Service image cards ─────────────────────────────────────────────────── */
-.service-card-border {
-  border: 1px solid rgba(255,255,255,0.05);
-  transition: border-color 0.4s ease;
-}
-.service-card-border:hover {
-  border-color: rgba(255,255,255,0.10);
+/* ── Shimmer spin ────────────────────────────────────────────────────────── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* Mobile: single column services grid */
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* ── Mobile responsive ───────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .services-grid {
     grid-template-columns: 1fr !important;
