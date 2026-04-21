@@ -104,3 +104,78 @@ body::before {
     grid-column: 1 !important;
   }
 }
+
+/* ── Fade-up animation system ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.in-view .animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Staggered delays */
+.animate-fade-up-1 { animation-delay: 0.05s; }
+.animate-fade-up-2 { animation-delay: 0.15s; }
+.animate-fade-up-3 { animation-delay: 0.25s; }
+.animate-fade-up-4 { animation-delay: 0.35s; }
+.animate-fade-up-5 { animation-delay: 0.45s; }
+.animate-fade-up-6 { animation-delay: 0.55s; }
+.animate-fade-up-7 { animation-delay: 0.65s; }
+.animate-fade-up-8 { animation-delay: 0.75s; }
+.animate-fade-up-9 { animation-delay: 0.85s; }
+
+/* Sub-section stagger variants */
+.animate-fade-up-s1 { animation-delay: 0.1s; }
+.animate-fade-up-s2 { animation-delay: 0.25s; }
+
+/* ── Arena / phase rows ──────────────────────────────────────────────────── */
+.arena-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  padding: 40px 0;
+  cursor: default;
+}
+
+@media (max-width: 680px) {
+  .arena-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ── CRUX letter animation ───────────────────────────────────────────────── */
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.crux-letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.in-view .crux-letter-1 { animation: letterIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.1s forwards; }
+.in-view .crux-letter-2 { animation: letterIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.2s forwards; }
+.in-view .crux-letter-3 { animation: letterIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.3s forwards; }
+.in-view .crux-letter-4 { animation: letterIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.4s forwards; }
+
+/* ── Mobile team grid ────────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .team-row {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CRUX — Strategic Advisory",
-  description: "Strategic advisory for brands and institutions shaping what's next. Private, invite-only advisory for high-stakes decisions across positioning, markets, and AI.",
+  title: "One Night in a Thousand Years — AI Audience Strategy Proposal",
+  description: "A 12-month AI-powered book-to-film audience strategy for Wonder Road Films. Confidential proposal.",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "CRUX — Strategic Advisory",
-    description: "High-trust advisory for leaders facing consequential decisions.",
+    title: "One Night in a Thousand Years — Proposal",
+    description: "A confidential proposal from The Liminal Group in partnership with ThreePoint.",
     type: "website",
   },
 };
